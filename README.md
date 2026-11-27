@@ -199,53 +199,7 @@ python -m unittest discover -s tests -v
 
 Тесты проверяют, что SQL Injection больше не обходит авторизацию и что Stored XSS экранируется.
 
-## Сохранение истории изменений в Git
 
-Чтобы показать исходную и исправленную версии в истории Git, можно использовать следующий порядок.
-
-Сначала — до применения патчей — создать первоначальный коммит:
-
-```powershell
-git init
-git add .
-git commit -m "Add vulnerable Flask application"
-```
-
-После применения обоих патчей:
-
-```powershell
-git add app.py templates/comments.html
-git commit -m "Fix SQL injection and stored XSS"
-```
-
-Посмотреть историю:
-
-```powershell
-git log --oneline
-```
-
-Если Git уже инициализирован, повторно выполнять `git init` не требуется.
-
-## Публикация на GitHub
-
-1. Создайте новый репозиторий на GitHub.
-2. Не создавайте там дополнительный README, если он уже есть в этом проекте.
-3. Подключите удалённый репозиторий (подставьте собственный URL):
-
-```powershell
-git branch -M main
-git remote add origin https://github.com/ВАШ-ЛОГИН/pt-lab-2.git
-git push -u origin main
-```
-
-Если `origin` уже существует, обновите его адрес:
-
-```powershell
-git remote set-url origin https://github.com/ВАШ-ЛОГИН/pt-lab-2.git
-git push -u origin main
-```
-
-Перед публикацией проверьте, что в репозиторий не попали `venv/`, `.venv/` или `lab.db`.
 
 ## Результаты работы
 
