@@ -1,0 +1,14 @@
+diff --git a/templates/comments.html b/templates/comments.html
+--- a/templates/comments.html
++++ b/templates/comments.html
+@@ -11,8 +11,8 @@
+     <h2>Сохранённые комментарии</h2>
+     {% for comment in comments %}
+         <div class="comment">
+-            {# INTENTIONALLY VULNERABLE: |safe disables Jinja autoescaping. #}
+-            {{ comment["content"]|safe }}
++            {# Jinja autoescaping is enabled: render user content as text. #}
++            {{ comment["content"] }}
+         </div>
+     {% else %}
+         <p>Комментариев пока нет.</p>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Главная — Security Lab 2{% endblock %}
+{% block content %}
+    <h1>Учебное веб-приложение</h1>
+    <p>Настоящее приложение создано для демонстрации двух видов веб-уязвимостей из OWASP.</p>
+    {% if username %}
+        <p id="login-status">Вы вошли как: <strong>{{ username }}</strong></p>
+    {% else %}
+        <p id="login-status">Вы не авторизованы.</p>
+    {% endif %}
+    <div class="warning">
+        <strong>Внимание:</strong> это намеренно уязвимое учебное приложение.
+        Запускайте его только локально на своём компьютере.
+    </div>
+{% endblock %}
+

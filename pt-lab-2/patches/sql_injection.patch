@@ -1,0 +1,23 @@
+diff --git a/app.py b/app.py
+--- a/app.py
++++ b/app.py
+@@ -58,16 +58,12 @@
+         username = request.form.get("username", "")
+         password = request.form.get("password", "")
+ 
+-        # INTENTIONALLY VULNERABLE FOR THIS LOCAL SECURITY LAB:
+-        # user input is concatenated into SQL instead of being parameterized.
+-        query = (
+-            f"SELECT * FROM users "
+-            f"WHERE username = '{username}' AND password = '{password}'"
+-        )
++        # FIX: keep SQL code separate from user-supplied values.
++        query = "SELECT * FROM users WHERE username = ? AND password = ?"
+ 
+         try:
+             with get_db() as db:
+-                user = db.execute(query).fetchone()
++                user = db.execute(query, (username, password)).fetchone()
+         except sqlite3.Error:
+             user = None
+ 

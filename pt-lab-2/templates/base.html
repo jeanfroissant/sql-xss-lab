@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Security Lab 2{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; padding: 0 18px; line-height: 1.5; }
+        nav { display: flex; gap: 16px; border-bottom: 1px solid #ccc; padding-bottom: 12px; }
+        a { color: #1558a6; }
+        input, textarea, button { font: inherit; padding: 8px; margin: 4px 0; }
+        input, textarea { width: min(100%, 480px); box-sizing: border-box; }
+        textarea { min-height: 90px; }
+        .flash { padding: 10px; margin: 12px 0; background: #f0f0f0; border-radius: 5px; }
+        .comment { border: 1px solid #ddd; border-radius: 5px; padding: 12px; margin: 12px 0; overflow-wrap: anywhere; }
+        .warning { background: #fff3cd; padding: 12px; border-left: 4px solid #d39e00; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Главная</a>
+        <a href="{{ url_for('login') }}">Вход</a>
+        <a href="{{ url_for('comments') }}">Комментарии</a>
+        <a href="{{ url_for('logout') }}">Выход</a>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>
